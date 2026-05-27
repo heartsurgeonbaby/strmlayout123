@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialStream</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#18191a;
+    overflow:hidden;
+}
+
+/* STREAM */
+
+.stream{
+    position:fixed;
+    inset:0;
+    background:black;
+}
+
+#streamFrame{
+    width:100%;
+    height:100%;
+    border:none;
+    transform-origin:center center;
+    transition:transform .12s linear;
+}
+
+/* BOTTOM BAR */
+
+.bottom-bar{
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:18px;
+    width:95%;
+    max-width:950px;
+    height:78px;
+    background:rgba(36,37,38,.94);
+    border:1px solid #3a3b3c;
+    border-radius:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    padding:12px;
+    backdrop-filter:blur(14px);
+    box-shadow:0 10px 40px rgba(0,0,0,.55);
+    z-index:9999;
+}
+
+/* CHAT BUTTON */
+
+.chat-main-btn{
+    height:56px;
+    padding:0 42px;
+    border:none;
+    border-radius:18px;
+    background:#2d88ff;
+    color:white;
+    font-size:18px;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 0 22px rgba(45,136,255,.55);
+    transition:.2s;
+}
+
+.chat-main-btn:hover{
+    background:#4b9aff;
+    transform:scale(1.03);
+}
+
+/* NAV BUTTONS */
+
+.nav-btn{
+    height:52px;
+    padding:0 18px;
+    border:none;
+    border-radius:16px;
+    background:#3a3b3c;
+    color:white;
+    font-size:14px;
+    font-weight:bold;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+
+/* POSTS */
+
+.posts-popup{
+    position:fixed;
+    left:20px;
+    bottom:110px;
+    width:340px;
+    background:#242526;
+    border:1px solid #3a3b3c;
+    border-radius:20px;
+    overflow:hidden;
+    display:none;
+    flex-direction:column;
+    z-index:10000;
+}
+
+.posts-header{
+    height:58px;
+    background:#2d88ff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 16px;
+    color:white;
+    font-weight:bold;
+}
+
+.posts-header button{
+    width:34px;
+    height:34px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,.2);
+    color:white;
+    cursor:pointer;
+}
+
+.posts-body{
+    padding:18px;
+}
+
+.posts-body a{
+    display:block;
+    background:#3a3b3c;
+    color:white;
+    text-decoration:none;
+    padding:14px;
+    border-radius:14px;
+    font-weight:bold;
+}
+
+/* CHAT POPUP (IMPORTANT FIX) */
+
+.chat-popup{
+    position:fixed;
+
+    /* default centered mode */
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+
+    width:94%;
+    max-width:1250px;
+    height:76vh;
+
+    background:#242526;
+    border:1px solid #3a3b3c;
+    border-bottom:none;
+    border-radius:22px 22px 0 0;
+
+    overflow:hidden;
+    display:none;
+    flex-direction:column;
+    z-index:10001;
+}
+
+/* HEADER */
+
+.chat-header{
+    height:64px;
+    background:#2d88ff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 18px;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* TABS */
+
+.chat-tabs{
+    display:flex;
+    background:#18191a;
+    border-bottom:1px solid #3a3b3c;
+}
+
+.chat-tabs button{
+    flex:1;
+    border:none;
+    background:#18191a;
+    color:#b0b3b8;
+    padding:16px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+}
+
+.chat-tabs button.active{
+    background:#242526;
+    color:white;
+}
+
+/* FRAME */
+
+.chat-frame{
+    flex:1;
+    width:100%;
+    border:none;
+}
+
+/* MODE BAR */
+
+.chat-modes{
+    display:flex;
+    gap:8px;
+    padding:8px;
+    background:#18191a;
+    border-bottom:1px solid #3a3b3c;
+}
+
+.chat-modes button{
+    border:none;
+    background:#3a3b3c;
+    color:white;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* LEFT MODE FIX */
+
+.chat-left{
+    left:0 !important;
+    bottom:0 !important;
+    transform:none !important;
+    width:420px !important;
+    height:100vh !important;
+    border-radius:0 18px 18px 0 !important;
+}
+
+/* RIGHT MODE FIX */
+
+.chat-right{
+    left:auto !important;
+    right:0 !important;
+    bottom:0 !important;
+    transform:none !important;
+    width:420px !important;
+    height:100vh !important;
+    border-radius:18px 0 0 18px !important;
+}
+
+/* ZOOM */
+
+.zoom-panel{
+    position:fixed;
+    top:50%;
+    transform:translateY(-50%);
+    width:70px;
+    background:rgba(36,37,38,.94);
+    border:1px solid #3a3b3c;
+    border-radius:22px;
+    padding:14px 8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    z-index:10002;
+}
+
+.zoom-left{ left:14px; }
+.zoom-right{ right:14px; }
+
+.zoom-label{
+    font-size:11px;
+    color:white;
+    font-weight:bold;
+}
+
+.zoom-slider{
+    -webkit-appearance:none;
+    width:170px;
+    transform:rotate(-90deg);
+    background:transparent;
+}
+
+.zoom-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#2d88ff;
+}
+
+.zoom-slider::-webkit-slider-runnable-track{
+    height:6px;
+    background:#3a3b3c;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stream">
+    <iframe id="streamFrame"
+        src="https://ssh101.com/008a1?adult=yes">
+    </iframe>
+</div>
+
+<div class="posts-popup" id="postsPopup">
+    <div class="posts-header">
+        <span>📜 Posts</span>
+        <button onclick="closePosts()">✕</button>
+    </div>
+    <div class="posts-body">
+        <a href="https://justpaste.it/u/lincoln_mac_gi" target="_blank">
+            Open Posts
+        </a>
+    </div>
+</div>
+
+<div class="chat-popup" id="chatPopup">
+
+    <div class="chat-header">
+        <span>💬 Chat</span>
+        <button onclick="closeChat()">✕</button>
+    </div>
+
+    <div class="chat-modes">
+        <button onclick="setChatMode('default')">Default</button>
+        <button onclick="setChatMode('left')">Left</button>
+        <button onclick="setChatMode('right')">Right</button>
+    </div>
+
+    <div class="chat-tabs">
+        <button class="active"
+            onclick="switchChat(this,'https://testchat123-production.up.railway.app/')">
+            Main
+        </button>
+        <button
+            onclick="switchChat(this,'https://testchat123.onrender.com/')">
+            Backup
+        </button>
+    </div>
+
+    <iframe class="chat-frame"
+        id="chatFrame"
+        src="https://testchat123-production.up.railway.app/">
+    </iframe>
+
+</div>
+
+<div class="bottom-bar">
+
+    <button class="chat-main-btn" onclick="openChat()">
+        💬 CHAT
+    </button>
+
+    <button class="nav-btn" onclick="openPosts()">
+        📜 POSTS
+    </button>
+
+    <a class="nav-btn"
+       href="https://ssh101.com/008a1?adult=yes"
+       target="_blank">
+       ▶ STREAM
+    </a>
+
+<a class="nav-btn"
+   href="https://testchat123-production.up.railway.app/"
+   target="_blank">
+   MAIN CHAT
+</a>
+
+<a class="nav-btn"
+   href="https://testchat123.onrender.com/"
+   target="_blank">
+   BACKUP CHAT
+</a>
+
+</div>
+
+<div class="zoom-panel zoom-left">
+    <div class="zoom-label">STREAM</div>
+    <input class="zoom-slider" type="range" min="100" max="220" value="100" id="streamZoom">
+</div>
+
+<div class="zoom-panel zoom-right">
+    <div class="zoom-label">MENU</div>
+    <input class="zoom-slider" type="range" min="70" max="180" value="100" id="menuZoom">
+</div>
+
+<script>
+
+function openChat(){
+    document.getElementById("chatPopup").style.display="flex";
+}
+
+function closeChat(){
+    document.getElementById("chatPopup").style.display="none";
+}
+
+function openPosts(){
+    document.getElementById("postsPopup").style.display="flex";
+}
+
+function closePosts(){
+    document.getElementById("postsPopup").style.display="none";
+}
+
+function switchChat(btn,url){
+    document.getElementById("chatFrame").src=url;
+    document.querySelectorAll(".chat-tabs button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+}
+
+/* CHAT MODES FIXED */
+
+function setChatMode(mode){
+    const c=document.getElementById("chatPopup");
+
+    c.classList.remove("chat-left","chat-right");
+
+    c.style.left="";
+    c.style.right="";
+    c.style.top="";
+    c.style.bottom="";
+    c.style.transform="";
+    c.style.width="";
+    c.style.height="";
+
+    if(mode==="default"){
+        c.style.left="50%";
+        c.style.bottom="0";
+        c.style.transform="translateX(-50%)";
+        c.style.width="94%";
+        c.style.height="76vh";
+    }
+
+    if(mode==="left"){
+        c.classList.add("chat-left");
+    }
+
+    if(mode==="right"){
+        c.classList.add("chat-right");
+    }
+}
+
+/* ZOOM */
+
+document.getElementById("streamZoom").addEventListener("input",e=>{
+    document.getElementById("streamFrame").style.transform=
+        `scale(${e.target.value/100})`;
+});
+
+document.getElementById("menuZoom").addEventListener("input",e=>{
+    document.querySelector(".bottom-bar").style.transform=
+        `translateX(-50%) scale(${e.target.value/100})`;
+});
+
+</script>
+
+</body>
+</html>
